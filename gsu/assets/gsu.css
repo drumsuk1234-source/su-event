@@ -409,3 +409,21 @@ body.paged .sec{min-height:calc(100vh - 68px);display:flex;align-items:center}
 body.paged .sec>.wrap{width:100%}
 html:has(body.paged){scroll-snap-type:none}
 @media (max-width:860px){body.paged .sec{min-height:auto}}
+
+/* 걸어온 길 연표 */
+.tl{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tl-y{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tl-y>b{font-family:var(--cond);font-style:italic;font-weight:800;font-size:2.4rem;line-height:1;color:var(--red)}
+.tl-y ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl-y li{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:baseline}
+.tl-m{font-weight:700;color:var(--muted);font-size:.92rem}
+.news{display:inline-block;margin-left:6px;font-size:.82rem;font-weight:700;color:var(--red);text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:0 9px;white-space:nowrap}
+.news:hover{background:var(--red);color:#fff}
+@media (max-width:640px){.tl-y{grid-template-columns:1fr;gap:12px}.tl-y>b{font-size:1.9rem}}
+/* 학기 상세 */
+.sem{display:grid;grid-template-columns:1fr;margin:0 0 12px;border-top:1px solid var(--line)}
+.sem div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sem dt{font-weight:700;color:var(--red);font-size:.9rem}.sem dd{margin:0}
+.awards .news{margin-left:0}
+.sec .lead+.awards,.sec .lead+ol.awards{margin-top:28px}
+.sec h2+.awards{margin-top:24px}
