@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>후원 | GSU SCHOOL</title>
+<meta name="description" content="울산과 몽골에서 종합무술과 말씀으로 다음세대를 세우는 주말학교, GSU스쿨">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GSU스쿨">
+<meta property="og:title" content="후원 | GSU SCHOOL"><meta property="og:description" content="울산과 몽골에서 종합무술과 말씀으로 다음세대를 세우는 주말학교, GSU스쿨">
+<meta property="og:image" content="https://su.ulsanngc.com/images/hero.jpg"><meta property="og:url" content="https://su.ulsanngc.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Barlow+Condensed:ital,wght@1,800&family=Noto+Serif+KR:wght@600&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/gsu.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="../index.html" aria-label="GSU SCHOOL 처음으로">GSU <span>SCHOOL</span></a>
+<button type="button" class="burger" aria-expanded="false" aria-controls="menu">메뉴</button>
+<nav class="menu" id="menu" aria-label="주요 메뉴"><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-school">소개<i aria-hidden="true"></i></button><div class="dd-list" id="dd-school"><a href="../school/su/index.html"><b>SU스쿨</b><small>울산 · 2022년부터 지금까지의 기록</small></a><a href="../school/mongolia/index.html"><b>GSU 몽골</b><small>2027년 3월 시작 · 새 소식</small></a></div></div><a href="../program/index.html">무도과정</a><a href="../chapel/index.html">채플</a><a href="../awards/index.html">대회·수상</a><a href="../join/index.html" class="cta">입학안내</a><a href="../support/index.html" aria-current="page">후원</a></nav>
+</div></header>
+<section class="phead"><div class="wrap"><p class="eyebrow">SUPPORT</p><h1>후원</h1><p class="lead">기도와 후원으로 함께해 주시는 분들 덕분에 아이들이 매주 토요일 무도와 말씀으로 자랍니다.</p></div></section><div class="stripe"></div>
+<section class="sec white" id="support"><div class="wrap two">
+<div><h2>후원으로 함께하기</h2>
+<p>후원금은 아이들의 수업과 식사, 장학금으로 쓰입니다. 학기마다 기도편지로 아이들의 이야기를 전해 드립니다.</p>
+<blockquote class="bq">한 아이를 저희에게 보내 주세요<cite>SU스쿨 기도편지</cite></blockquote></div>
+<dl class="facts">
+<div><dt>정기후원(CMS)</dt><dd>1구좌 5만원<br><small>개인 1구좌 이상 · 교회 2구좌 이상</small></dd></div>
+<div><dt>후원 문의</dt><dd>010-9811-0048</dd></div>
+</dl></div></section>
+<section class="sec"><div class="wrap two">
+<div><h2>기도편지</h2><p>학기를 마칠 때마다 아이들의 이야기와 기도 제목을 담아 기도편지를 보내 드립니다.</p></div>
+<div><h2>후원 문의</h2><p>서정은 교감 <a href="tel:01098110048">010-9811-0048</a></p></div>
+</div></section>
+<div class="stripe thin"></div>
+<footer class="foot"><div class="wrap">
+<div><span class="logo small">GSU <span>SCHOOL</span></span><span class="since">SINCE 2022</span><p>울산과 몽골에서 종합무술과 말씀으로 다음세대를 세우는 주말학교<br>매주 토요일 · 울산 북구 상방로 131, 2층</p></div>
+<div><p>입학 상담 서정은 교감 <a href="tel:01098110048">010-9811-0048</a><br><a href="https://blog.naver.com/su_school" target="_blank" rel="noopener">SU스쿨 블로그</a></p></div>
+</div></footer>
+<script>
+{
+const b=document.querySelector('.dd-btn'),l=document.getElementById('dd-school'),bg=document.querySelector('.burger'),m=document.getElementById('menu');
+const close=()=>{b.setAttribute('aria-expanded','false');l.classList.remove('open')};
+b.addEventListener('click',ev=>{ev.stopPropagation();const o=!l.classList.contains('open');l.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))close()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
+bg.addEventListener('click',()=>{const o=!m.classList.contains('open');m.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'닫기':'메뉴'});
+}
+</script>
+</body></html>
