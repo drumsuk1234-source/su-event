@@ -482,3 +482,8 @@ html:has(body.paged){scroll-snap-type:none}
 .aw-grid li.now h3,.aw-grid li.now p{color:#fff}.aw-grid li.now time{color:#ff8a8b}
 .aw-grid li.now .news{color:#fff;border-color:rgba(255,255,255,.6)}
 @media (max-width:640px){.aw-grid{grid-template-columns:1fr 1fr;gap:8px}.aw-grid li{padding:16px 14px}.aw-grid time{font-size:1.5rem}.aw-grid h3{font-size:.95rem}.aw-grid p{font-size:.88rem}}
+/* 메뉴: 지금 보고 있는 페이지만 붉은색 */
+.menu>a[aria-current],.dd-btn[aria-current],.menu .dd:hover .dd-btn[aria-current]{background:var(--red)!important;color:#fff!important}
+.menu>a[aria-current]:hover,.dd-btn[aria-current]:hover{background:#7f2122!important}
+.dd-list a[aria-current]{color:var(--red)}.dd-list a[aria-current] b{color:var(--red)}
+@media (max-width:860px){.menu .dd-list a[aria-current]{border-left-color:var(--red)}.menu .dd-list a[aria-current] b{color:#ff8a8b}}
