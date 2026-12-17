@@ -446,3 +446,5 @@ html:has(body.paged){scroll-snap-type:none}
   .menu .dd-list a{padding:10px 8px;border-left:2px solid rgba(255,255,255,.15);border-radius:0}
   .menu .dd-list b{font-size:1rem;color:#fff}
 }
+/* 휴대폰: 종목 이름 → 관장 → 설명 순서 */
+@media (max-width:760px){.a-head{grid-template-columns:1fr}.a-head p{grid-row:auto;grid-column:1;margin-top:12px}}
