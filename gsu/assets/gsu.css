@@ -395,3 +395,12 @@ body.home .sec>.wrap{width:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}.reveal>.wrap{opacity:1;transform:none}}
 /* 메인은 스크립트로 한 칸씩 넘김: CSS 자석 맞춤은 끔 */
 html:has(body.home){scroll-snap-type:none}
+
+/* 소개 메뉴: 마우스를 올리면 펼치고, 아래로 옮겨도 닫히지 않게 */
+@media (min-width:861px) and (hover:hover){
+  .dd-list{top:100%;margin-top:8px;transition:opacity .15s,visibility .15s;display:block;opacity:0;visibility:hidden}
+  .dd-list::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+  .dd:hover .dd-list,.dd:focus-within .dd-list,.dd-list.open{opacity:1;visibility:visible}
+  .dd:hover .dd-btn i{transform:rotate(-135deg);margin-bottom:-1px}
+  .dd:hover .dd-btn{color:#fff;background:rgba(255,255,255,.09)}
+}
