@@ -502,3 +502,11 @@ html:has(body.paged){scroll-snap-type:none}
 /* 무도과정: 두 종목씩 한 칸 */
 .art-pair .art+.art{margin-top:8px}
 @media (min-width:861px){.art-pair .art{padding:36px 0}.art-pair .art:first-child{padding-top:0;border-top:0}}
+
+/* 후원: 함께하는 방법 */
+.ways{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ways li{background:#fff;border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:12px;padding:24px 22px}
+.ways b{display:block;font-family:var(--title);font-size:1.3rem;letter-spacing:-.02em;margin-bottom:8px}
+.ways p{margin:0;color:var(--muted);line-height:1.7}
+.ways-call{margin-top:24px}
+@media (max-width:760px){.ways{grid-template-columns:1fr}}
