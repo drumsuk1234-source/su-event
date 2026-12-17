@@ -369,3 +369,11 @@ a.short:hover{background:#000}
 .mbtn:hover{background:var(--ink);color:#fff}
 .mbtn.main{background:#03c75a;border-color:#03c75a;color:#fff}
 .mbtn.main:hover{background:#02a94c;border-color:#02a94c}
+
+/* 높이 통일: 페이지 머리는 모두 같은 높이(글은 아래쪽에 맞춤), 메인 첫 화면은 더 크게 */
+.phead{min-height:400px;display:flex;align-items:flex-end;padding:0 0 56px}
+.phead .wrap{width:100%}
+.phead .lead{min-height:3.5em;max-width:620px}
+.hero{min-height:clamp(560px,82vh,780px);display:flex;align-items:flex-end}
+.hero .wrap{width:100%;padding-top:96px;padding-bottom:88px}
+@media (max-width:860px){.phead{min-height:340px;padding-bottom:44px}.hero{min-height:auto}.hero .wrap{padding-top:72px;padding-bottom:64px}}
