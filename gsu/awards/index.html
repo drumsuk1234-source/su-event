@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<html lang="ko"><head><meta name="robots" content="noindex"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>대회·수상 | GSU SCHOOL</title>
 <meta name="description" content="울산과 몽골에서 종합무술과 말씀으로 다음세대를 세우는 주말학교, GSU스쿨">
@@ -42,7 +42,7 @@ const close=()=>{b.setAttribute('aria-expanded','false');l.classList.remove('ope
 b.addEventListener('click',ev=>{ev.stopPropagation();const o=!l.classList.contains('open');l.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
 document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))close()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
-bg.addEventListener('click',()=>{const o=!m.classList.contains('open');m.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'닫기':'메뉴'});
+const shut=()=>{m.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.textContent='메뉴';close()};bg.addEventListener('click',ev=>{ev.stopPropagation();const o=!m.classList.contains('open');if(!o)return shut();m.classList.add('open');bg.setAttribute('aria-expanded','true');bg.textContent='닫기'});document.addEventListener('click',ev=>{if(m.classList.contains('open')&&!ev.target.closest('#menu'))shut()});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',shut));addEventListener('pageshow',shut);
 const fab=document.querySelector('.back-fab');
 if(fab){let same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
 fab.addEventListener('click',ev=>{if(same&&history.length>1){ev.preventDefault();history.back()}});

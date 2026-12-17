@@ -397,8 +397,8 @@ body.home .sec>.wrap{width:100%}
 html:has(body.home){scroll-snap-type:none}
 
 /* 소개 메뉴: 마우스를 올리면 펼치고, 아래로 옮겨도 닫히지 않게 */
-@media (min-width:861px) and (hover:hover){
-  .dd-list{top:100%;margin-top:8px;transition:opacity .15s,visibility .15s;display:block;opacity:0;visibility:hidden}
+@media (min-width:861px){
+  .dd-list{top:100%;margin-top:8px;transition:none;display:block;opacity:0;visibility:hidden}
   .dd-list::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
   .dd:hover .dd-list,.dd:focus-within .dd-list,.dd-list.open{opacity:1;visibility:visible}
   .dd:hover .dd-btn i{transform:rotate(-135deg);margin-bottom:-1px}
@@ -438,12 +438,15 @@ html:has(body.paged){scroll-snap-type:none}
 .part-sec .short b{font-size:1rem}
 .short .s-no{color:#e08a8b;font-size:1.7rem}
 .short.off .s-no{color:#c4cad4}
-/* 휴대폰 메뉴: 소개 아래 두 항목을 항상 펼쳐 둠 */
+/* 휴대폰 메뉴: 메뉴를 누르면 목록이 내려오고, 소개를 누르면 두 항목이 펼쳐짐 */
 @media (max-width:860px){
-  .menu .dd .dd-list,.menu .dd:hover .dd-list,.menu .dd .dd-list.open{display:block!important;position:static;opacity:1;visibility:visible;box-shadow:none;border:0;background:transparent;padding:0 0 6px 12px;margin:0;min-width:0}
-  .menu .dd-btn{pointer-events:none}
-  .menu .dd-btn i{display:none}
-  .menu .dd-list a{padding:10px 8px;border-left:2px solid rgba(255,255,255,.15);border-radius:0}
+  .menu{display:flex;max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;visibility:hidden;transition:max-height .28s ease,padding .28s ease,visibility 0s .28s}
+  .menu.open{max-height:80vh;overflow:auto;padding-top:8px;padding-bottom:18px;visibility:visible;transition:max-height .28s ease,padding .28s ease}
+  .menu .dd-btn{pointer-events:auto;display:flex;justify-content:space-between;align-items:center}
+  .menu .dd-btn i{display:inline-block}
+  .menu .dd .dd-list,.menu .dd:hover .dd-list{display:none!important;position:static;opacity:1;visibility:visible;box-shadow:none;border:0;background:transparent;padding:0 0 6px 12px;margin:0;min-width:0}
+  .menu .dd .dd-list.open{display:block!important}
+  .menu .dd-list a{padding:12px 8px;border-left:2px solid rgba(255,255,255,.15);border-radius:0}
   .menu .dd-list b{font-size:1rem;color:#fff}
 }
 /* 휴대폰: 종목 이름 → 관장 → 설명 순서 */
