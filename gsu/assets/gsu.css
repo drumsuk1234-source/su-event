@@ -347,3 +347,5 @@ a.short:hover{background:#000}
 .sec.dark .virtues span{color:rgba(255,255,255,.7)}
 /* 주차 페이지 표지에는 GSU 글자 넣지 않음 */
 .cover::before{content:none}
+/* 붉은 빛 더 진하게 */
+:root{--ink-grad:radial-gradient(130% 100% at 100% 110%,rgba(140,34,37,.95) 0%,rgba(110,28,31,.55) 32%,rgba(90,26,28,0) 68%),radial-gradient(60% 50% at 0% 0%,rgba(120,30,33,.22) 0%,rgba(120,30,33,0) 70%),linear-gradient(160deg,#2a2b30 0%,#151619 100%)}
