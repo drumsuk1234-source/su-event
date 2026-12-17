@@ -510,3 +510,7 @@ html:has(body.paged){scroll-snap-type:none}
 .ways p{margin:0;color:var(--muted);line-height:1.7}
 .ways-call{margin-top:24px}
 @media (max-width:760px){.ways{grid-template-columns:1fr}}
+/* 칸 내용은 화면 가운데에 (위로 쏠리지 않게) */
+@media (hover:hover) and (pointer:fine), (min-width:861px){
+  body.home .sec,body.paged .sec{align-items:center;padding-top:64px;padding-bottom:64px}
+}
