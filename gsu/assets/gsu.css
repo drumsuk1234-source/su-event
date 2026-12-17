@@ -487,3 +487,14 @@ html:has(body.paged){scroll-snap-type:none}
 .menu>a[aria-current]:hover,.dd-btn[aria-current]:hover{background:#7f2122!important}
 .dd-list a[aria-current]{color:var(--red)}.dd-list a[aria-current] b{color:var(--red)}
 @media (max-width:860px){.menu .dd-list a[aria-current]{border-left-color:var(--red)}.menu .dd-list a[aria-current] b{color:#ff8a8b}}
+/* 칸마다 글 시작 높이를 똑같이: 가운데 정렬 대신 위에서 같은 거리 */
+@media (min-width:861px){
+  body.home .sec,body.paged .sec{align-items:flex-start;padding-top:clamp(64px,12vh,112px);padding-bottom:72px}
+}
+@media (min-width:861px){body.paged .sec>.wrap>.art:first-child{padding-top:0;border-top:0}}
+
+/* 마우스로 볼 때는 창이 좁아도(Claude 미리보기 등) 칸마다 한 화면 */
+@media (max-width:860px) and (hover:hover) and (pointer:fine){
+  body.home .sec,body.paged .sec{min-height:calc(100vh - 68px);display:flex;align-items:flex-start;padding-top:clamp(56px,10vh,96px);padding-bottom:64px}
+  body.home .sec>.wrap,body.paged .sec>.wrap{width:100%}
+}
