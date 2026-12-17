@@ -393,3 +393,5 @@ body.home .sec>.wrap{width:100%}
 .reveal.in>.wrap{opacity:1;transform:none}
 @media (max-width:860px){body.home .sec{min-height:auto;padding:72px 0}html{scroll-snap-type:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}.reveal>.wrap{opacity:1;transform:none}}
+/* 메인은 스크립트로 한 칸씩 넘김: CSS 자석 맞춤은 끔 */
+html:has(body.home){scroll-snap-type:none}
