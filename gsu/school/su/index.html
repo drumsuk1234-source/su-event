@@ -56,6 +56,11 @@ const fab=document.querySelector('.back-fab');
 if(fab){let same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
 fab.addEventListener('click',ev=>{if(same&&history.length>1){ev.preventDefault();history.back()}});
 const show=()=>fab.classList.toggle('on',scrollY>240);addEventListener('scroll',show,{passive:true});show();}
+const secs=document.querySelectorAll('main .sec, body > .sec');
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+secs.forEach(x=>x.classList.add('reveal'));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.18});
+secs.forEach(x=>io.observe(x));}
 }
 </script>
 </body></html>
