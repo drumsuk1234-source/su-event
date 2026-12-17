@@ -310,3 +310,40 @@ a.short:hover{background:#000}
 .lunch b{color:var(--red)}
 .outro{border-left-color:var(--red)}
 .pager a:hover{border-color:var(--ink)}
+
+/* ===== 먹색 그라데이션 + 배경 GSU 글자 + 검은 띠 ===== */
+:root{--ink-grad:radial-gradient(120% 90% at 95% 110%,#5a1a1c 0%,rgba(90,26,28,0) 55%),linear-gradient(160deg,#2a2b30 0%,#151619 100%)}
+/* 머리글 */
+.top{background:#18191c;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:none}
+.top .logo{color:#fff}
+.menu>a,.dd-btn{color:rgba(255,255,255,.74)}
+.menu>a:hover,.dd-btn:hover,.menu>a[aria-current],.dd-btn[aria-current]{color:#fff;background:rgba(255,255,255,.09)}
+.burger{color:#fff;background:rgba(255,255,255,.1)}
+@media (max-width:860px){.menu{background:#18191c;border-top:1px solid rgba(255,255,255,.08)}.dd-list,.dd:hover .dd-list.open{background:rgba(255,255,255,.06);color:#fff}.dd-list small{color:rgba(255,255,255,.6)}.dd-list a:hover{background:rgba(255,255,255,.08)}}
+/* 첫 화면과 페이지 머리 */
+.hero,.phead{background:var(--ink-grad);color:#fff;border-bottom:0;position:relative;overflow:hidden}
+.hero::after,.phead::after{content:"GSU";position:absolute;right:-.06em;bottom:-.18em;font-family:var(--crest);font-weight:700;font-size:clamp(9rem,26vw,22rem);line-height:1;letter-spacing:-.04em;color:#fff;opacity:.05;pointer-events:none;z-index:0}
+.hero .wrap,.phead .wrap{position:relative;z-index:1}
+.hero .lead,.phead .lead{color:rgba(255,255,255,.74)}
+.hero .eyebrow,.phead .eyebrow{color:#e08a8b}
+.verse{color:#fff;border-left-color:#c2484a}
+.verse cite{color:rgba(255,255,255,.6)}
+.hero .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.hero .btn:hover{background:#ececec;border-color:#ececec}
+.hero .btn.line{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.hero .btn.line:hover{background:rgba(255,255,255,.1)}
+/* 검은 띠(가운데 붉은 선) */
+.stripe{height:14px;background:#1e1f22;border:0;position:relative}
+.stripe::after{content:"";position:absolute;left:0;right:0;top:5px;height:3px;background:var(--red)}
+.stripe.thin{height:3px;background:var(--red)}
+.stripe.thin::after{content:none}
+/* 중간 어두운 칸 */
+.sec.dark{background:var(--ink-grad);color:#fff}
+.sec.dark h2{color:#fff}
+.sec.dark .lead{color:rgba(255,255,255,.72)}
+.sec.dark .virtues{border-top-color:rgba(255,255,255,.5)}
+.sec.dark .virtues li{border-bottom-color:rgba(255,255,255,.12)}
+.sec.dark .virtues b{color:#fff}
+.sec.dark .virtues span{color:rgba(255,255,255,.7)}
+/* 주차 페이지 표지에는 GSU 글자 넣지 않음 */
+.cover::before{content:none}
