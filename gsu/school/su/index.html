@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Barlow+Condensed:ital,wght@1,800&family=Noto+Serif+KR:wght@600&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../../assets/gsu.css">
-</head><body>
+</head><body class="paged">
 <header class="top"><div class="wrap">
 <a class="logo" href="../../index.html" aria-label="GSU SCHOOL 처음으로">GSU <span>SCHOOL</span></a>
 <button type="button" class="burger" aria-expanded="false" aria-controls="menu">메뉴</button>
@@ -61,23 +61,25 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
 secs.forEach(x=>x.classList.add('reveal'));
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.18});
 secs.forEach(x=>io.observe(x));}
-if(document.body.classList.contains('home')){
+if(document.body.matches('.home,.paged')){
 const H=()=>document.querySelector('.top').offsetHeight;
 const desk=()=>innerWidth>860&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stops=()=>{const el=[document.querySelector('.hero'),...document.querySelectorAll('body.home > .sec')];const max=document.documentElement.scrollHeight-innerHeight;
+const stops=()=>{const el=[document.querySelector('.hero,.phead'),...document.querySelectorAll('body > .sec')];const max=document.documentElement.scrollHeight-innerHeight;
 const ys=el.map(x=>Math.min(max,Math.max(0,x.getBoundingClientRect().top+scrollY-H())));ys[0]=0;ys.push(max);return [...new Set(ys)].sort((a,b)=>a-b)};
 let busy=false,acc=0,quiet;
 const go=y=>{busy=true;const y0=scrollY,d=y-y0,t0=performance.now(),D=750;
 document.documentElement.style.scrollSnapType='none';
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const f=now=>{const t=Math.min(1,(now-t0)/D);scrollTo(0,y0+d*ease(t));if(t<1)requestAnimationFrame(f);else setTimeout(()=>{busy=false;acc=0},350)};requestAnimationFrame(f)};
-addEventListener('wheel',ev=>{if(!desk()||ev.ctrlKey)return;ev.preventDefault();clearTimeout(quiet);quiet=setTimeout(()=>acc=0,200);
+const f=now=>{const t=Math.min(1,(now-t0)/D);scrollTo({top:y0+d*ease(t),behavior:'instant'});if(t<1)requestAnimationFrame(f);else setTimeout(()=>{busy=false;acc=0},350)};requestAnimationFrame(f)};
+const secAt=()=>{const y=scrollY+H()+2;return [document.querySelector('.hero,.phead'),...document.querySelectorAll('body > .sec')].find(x=>{const r=x.getBoundingClientRect(),t=r.top+scrollY;return y>=t&&y<t+r.height})};
+const inside=dn=>{const x=secAt();if(!x||busy)return false;const r=x.getBoundingClientRect();return dn?r.bottom>innerHeight+4:r.top<H()-4};
+addEventListener('wheel',ev=>{if(!desk()||ev.ctrlKey)return;if(!busy&&inside(ev.deltaY>0))return;ev.preventDefault();clearTimeout(quiet);quiet=setTimeout(()=>acc=0,200);
 if(busy)return;acc+=ev.deltaY;if(Math.abs(acc)<25)return;
 const ys=stops(),cur=scrollY;let tgt;
 if(acc>0){tgt=ys.find(y=>y>cur+4)}else{tgt=[...ys].reverse().find(y=>y<cur-4)}
 acc=0;if(tgt!==undefined)go(tgt)},{passive:false});
 addEventListener('keydown',ev=>{if(!desk())return;const k=ev.key;if(!['PageDown','PageUp',' ','ArrowDown','ArrowUp'].includes(k)||/input|textarea|select/i.test(ev.target.tagName))return;
-ev.preventDefault();if(busy)return;const down=k==='PageDown'||k===' '||k==='ArrowDown';const ys=stops(),cur=scrollY;
+const down=k==='PageDown'||k===' '||k==='ArrowDown';if(!busy&&inside(down))return;ev.preventDefault();if(busy)return;const ys=stops(),cur=scrollY;
 const tgt=down?ys.find(y=>y>cur+4):[...ys].reverse().find(y=>y<cur-4);if(tgt!==undefined)go(tgt)});
 }
 }

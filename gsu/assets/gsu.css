@@ -404,3 +404,8 @@ html:has(body.home){scroll-snap-type:none}
   .dd:hover .dd-btn i{transform:rotate(-135deg);margin-bottom:-1px}
   .dd:hover .dd-btn{color:#fff;background:rgba(255,255,255,.09)}
 }
+/* 소개 페이지도 칸마다 한 화면(긴 칸은 그대로 길게) */
+body.paged .sec{min-height:calc(100vh - 68px);display:flex;align-items:center}
+body.paged .sec>.wrap{width:100%}
+html:has(body.paged){scroll-snap-type:none}
+@media (max-width:860px){body.paged .sec{min-height:auto}}
