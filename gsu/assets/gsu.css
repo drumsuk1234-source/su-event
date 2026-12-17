@@ -427,3 +427,5 @@ html:has(body.paged){scroll-snap-type:none}
 .awards .news{margin-left:0}
 .sec .lead+.awards,.sec .lead+ol.awards{margin-top:28px}
 .sec h2+.awards{margin-top:24px}
+.a-head .coach{grid-column:1;color:var(--muted);font-weight:600;font-size:.95rem;margin-top:2px}
+.a-head p{grid-row:1/4}
