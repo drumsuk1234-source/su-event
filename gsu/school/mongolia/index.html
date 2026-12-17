@@ -16,7 +16,7 @@
 <button type="button" class="burger" aria-expanded="false" aria-controls="menu">메뉴</button>
 <nav class="menu" id="menu" aria-label="주요 메뉴"><div class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-school" aria-current="page">소개<i aria-hidden="true"></i></button><div class="dd-list" id="dd-school"><a href="../../school/su/index.html"><b>SU스쿨</b><small>울산 · 2022년부터 지금까지의 기록</small></a><a href="../../school/mongolia/index.html"><b>GSU 몽골</b><small>2027년 3월 시작 · 새 소식</small></a></div></div><a href="../../program/index.html">무도과정</a><a href="../../chapel/index.html">채플</a><a href="../../awards/index.html">대회·수상</a><a href="../../join/index.html" class="cta">입학안내</a><a href="../../support/index.html">후원</a></nav>
 </div></header>
-<section class="phead"><div class="wrap"><p class="eyebrow">GSU · MONGOLIA · MARCH 2027</p><h1>GSU 몽골</h1><p class="lead">울산의 SU스쿨이 몽골에서 새 학기를 엽니다. 무도와 말씀으로 몽골의 다음세대를 함께 세웁니다.</p></div></section><div class="stripe"></div>
+<section class="phead"><div class="wrap"><a class="crumb back-top" href="../../index.html">← 처음으로</a><p class="eyebrow">GSU · MONGOLIA · MARCH 2027</p><h1>GSU 몽골</h1><p class="lead">울산의 SU스쿨이 몽골에서 새 학기를 엽니다. 무도와 말씀으로 몽골의 다음세대를 함께 세웁니다.</p></div></section><div class="stripe"></div>
 <section class="sec white"><div class="wrap two">
 <div><h2>2027년 3월, 첫 학기</h2>
 <p>GSU 몽골은 2027년 3월 첫 학기를 시작합니다. 합기도를 중심으로 한 종합무술과 채플을 울산과 같은 방식으로 이어 갑니다.</p>
@@ -36,7 +36,7 @@
 <h2>몽골을 준비해 온 시간</h2>
 <p class="lead">2026 가을학기 울산 아이들은 몽골 인사와 단어, 전통 놀이를 배우며 몽골과의 첫 만남을 준비했습니다.</p>
 <ol class="vlist"><li><b>11월 7일</b><span>몽골을 처음 만나다</span></li><li><b>11월 14일</b><span>몽골 인사와 전통 활</span></li><li><b>11월 28일</b><span>그림카드로 배우는 단어</span></li><li><b>12월 5일</b><span>몽골어 단어 퀴즈</span></li></ol>
-</div></section>
+</div></section><a class="back-fab" href="../../index.html" data-fallback="../../index.html">← 돌아가기</a>
 <div class="stripe thin"></div>
 <footer class="foot"><div class="wrap">
 <div><span class="logo small">GSU <span>SCHOOL</span></span><span class="since">SINCE 2022</span><p>울산과 몽골에서 종합무술과 말씀으로 다음세대를 세우는 주말학교<br>매주 토요일 · 울산 북구 상방로 131, 2층</p></div>
@@ -50,6 +50,10 @@ b.addEventListener('click',ev=>{ev.stopPropagation();const o=!l.classList.contai
 document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))close()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
 bg.addEventListener('click',()=>{const o=!m.classList.contains('open');m.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'닫기':'메뉴'});
+const fab=document.querySelector('.back-fab');
+if(fab){let same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
+fab.addEventListener('click',ev=>{if(same&&history.length>1){ev.preventDefault();history.back()}});
+const show=()=>fab.classList.toggle('on',scrollY>240);addEventListener('scroll',show,{passive:true});show();}
 }
 </script>
 </body></html>

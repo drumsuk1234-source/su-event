@@ -73,6 +73,10 @@ b.addEventListener('click',ev=>{ev.stopPropagation();const o=!l.classList.contai
 document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))close()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
 bg.addEventListener('click',()=>{const o=!m.classList.contains('open');m.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'닫기':'메뉴'});
+const fab=document.querySelector('.back-fab');
+if(fab){let same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
+fab.addEventListener('click',ev=>{if(same&&history.length>1){ev.preventDefault();history.back()}});
+const show=()=>fab.classList.toggle('on',scrollY>240);addEventListener('scroll',show,{passive:true});show();}
 }
 </script>
 </body></html>
