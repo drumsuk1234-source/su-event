@@ -461,3 +461,11 @@ html:has(body.paged){scroll-snap-type:none}
 .map-btns .mbtn.google{background:#fff;color:#3c4043;box-shadow:inset 0 0 0 1.5px #dadce0}.map-btns .mbtn.google i{background:#4285f4;color:#fff;border-radius:50%}
 .map-btns .mbtn:hover{filter:brightness(.94)}
 @media (max-width:420px){.map-btns{gap:6px}.map-btns .mbtn{font-size:.86rem;padding:0 6px;gap:5px;min-height:44px}.map-btns .mbtn i{width:17px;height:17px;font-size:.7rem}}
+
+/* 걸어온 길: 해마다 한 칸 */
+.tl-sec .tl-y{border-bottom:0;padding-top:28px}
+.tl-sec .tl-y>b{font-size:3.6rem}
+.tl-sec .part-eb+.tl{margin-top:14px}
+@media (max-width:640px){.tl-sec .tl-y>b{font-size:2.4rem}}
+.tl-sec .tl-y{grid-template-columns:200px 1fr}.tl-sec .tl-y>b{white-space:nowrap}
+@media (max-width:640px){.tl-sec .tl-y{grid-template-columns:1fr}}
