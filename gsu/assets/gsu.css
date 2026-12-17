@@ -498,3 +498,7 @@ html:has(body.paged){scroll-snap-type:none}
   body.home .sec,body.paged .sec{min-height:calc(100vh - 68px);display:flex;align-items:flex-start;padding-top:clamp(56px,10vh,96px);padding-bottom:64px}
   body.home .sec>.wrap,body.paged .sec>.wrap{width:100%}
 }
+
+/* 무도과정: 두 종목씩 한 칸 */
+.art-pair .art+.art{margin-top:8px}
+@media (min-width:861px){.art-pair .art{padding:36px 0}.art-pair .art:first-child{padding-top:0;border-top:0}}
