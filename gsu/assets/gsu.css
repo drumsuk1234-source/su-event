@@ -451,3 +451,13 @@ html:has(body.paged){scroll-snap-type:none}
 }
 /* 휴대폰: 종목 이름 → 관장 → 설명 순서 */
 @media (max-width:760px){.a-head{grid-template-columns:1fr}.a-head p{grid-row:auto;grid-column:1;margin-top:12px}}
+
+/* 지도 버튼 세 개: 한 줄, 지도별 색 */
+.map-btns{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px}
+.map-btns .mbtn{justify-content:center;gap:7px;padding:0 10px;white-space:nowrap;border:0;font-size:.98rem;transition:filter .15s}
+.map-btns .mbtn i{font-style:normal;font-weight:900;font-size:.8rem;width:20px;height:20px;border-radius:5px;display:inline-grid;place-items:center;flex:none}
+.map-btns .mbtn.main{background:#03c75a;color:#fff}.map-btns .mbtn.main i{background:#fff;color:#03c75a}
+.map-btns .mbtn.kakao{background:#fee500;color:#191919}.map-btns .mbtn.kakao i{background:#191919;color:#fee500;border-radius:50%}
+.map-btns .mbtn.google{background:#fff;color:#3c4043;box-shadow:inset 0 0 0 1.5px #dadce0}.map-btns .mbtn.google i{background:#4285f4;color:#fff;border-radius:50%}
+.map-btns .mbtn:hover{filter:brightness(.94)}
+@media (max-width:420px){.map-btns{gap:6px}.map-btns .mbtn{font-size:.86rem;padding:0 6px;gap:5px;min-height:44px}.map-btns .mbtn i{width:17px;height:17px;font-size:.7rem}}
