@@ -438,3 +438,11 @@ html:has(body.paged){scroll-snap-type:none}
 .part-sec .short b{font-size:1rem}
 .short .s-no{color:#e08a8b;font-size:1.7rem}
 .short.off .s-no{color:#c4cad4}
+/* 휴대폰 메뉴: 소개 아래 두 항목을 항상 펼쳐 둠 */
+@media (max-width:860px){
+  .menu .dd .dd-list,.menu .dd:hover .dd-list,.menu .dd .dd-list.open{display:block!important;position:static;opacity:1;visibility:visible;box-shadow:none;border:0;background:transparent;padding:0 0 6px 12px;margin:0;min-width:0}
+  .menu .dd-btn{pointer-events:none}
+  .menu .dd-btn i{display:none}
+  .menu .dd-list a{padding:10px 8px;border-left:2px solid rgba(255,255,255,.15);border-radius:0}
+  .menu .dd-list b{font-size:1rem;color:#fff}
+}
